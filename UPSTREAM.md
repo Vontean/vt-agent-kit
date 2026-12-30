@@ -4,7 +4,7 @@
 
 ---
 
-## 1. `skills/vt-series/`（Vontean 自研私有工作流 · 14 个）
+## 1. `skills/vt-series/`（Vontean 自研私有工作流 · 15 个）
 
 | 技能名 | 备注 / 历史独立仓库 |
 | :--- | :--- |
@@ -22,6 +22,7 @@
 | `vt-quick-visualize` | 源自 `Vontean/Codex-VT-Quick-Visualize`（由 `quick-visualize` 归入 `vt-series` 更名；本机 `~/.claude/skills/quick-visualize` 保留兼容软链供 `local.qv-mermaid` 插件解析） |
 | `vt-token-naming` | Reference / System / Component Token 命名与 Figma Variables 校验 |
 | `vt-weekly-report` | HN 项目周报生成（显式调用） |
+| `vt-work-sync` | 融合 `pstack` 的 `show-me-your-work`、`ketchup`、`recall` 重写为中文 Harness 通用三合一技能（决策留痕 / 回来拍板 / 跨天找回现场） |
 
 ---
 
@@ -77,7 +78,7 @@
 
 ---
 
-## 4. `cursor/plugins#pstack` 上游精选技能（已收录 · 10 个）
+## 4. `cursor/plugins#pstack` 上游精选技能（已收录 · 11 个）
 
 - **上游仓库**：`https://github.com/cursor/plugins/tree/main/pstack/skills`
 - **收录日期**：`2026-12-30`
@@ -94,5 +95,6 @@
 | `technical-writing` | `skills/writing/technical-writing` | `pstack/skills/technical-writing` | 原版 |
 | `blast-radius` | `skills/code/blast-radius` | `pstack/skills/blast-radius` | 原版 |
 | `correct` | `skills/code/correct` | `pstack/skills/correct` | 原版 |
+| `statechart` | `skills/code/statechart` | `pstack/skills/statechart` | **自定义**：移除 2.7MB `scripts/test/` 与 `cursor` 包名元数据；渲染层优先接入 `qv-mermaid` / `$vt-quick-visualize` 并保留 Pele SVG 降级 |
 
-*(另有 `unslop` 已吸收并入 `skills/vt-series/vt-article-writing/references/en-unslop.md`；`statechart` 与 `ketchup`/`recall`/`show-me-your-work` 待下一轮确认后收录。)*
+*(另：`unslop` 已并入 `vt-article-writing`；`show-me-your-work`/`ketchup`/`recall` 已融合重写为 `vt-work-sync`；24 条 `principle-*` 精华已提炼存档至 `docs/pstack-principles-digest.md`。)*

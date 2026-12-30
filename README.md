@@ -19,12 +19,14 @@ vt-skills/
 ├── README.md                 # 本说明与操作指南
 ├── SYNC.md                   # 给 Agent 使用的同步规程提示词（先预览差异再执行，防误伤）
 ├── UPSTREAM.md               # 上游来源、同步日期与本地自定义改写台账
+├── docs/
+│   └── pstack-principles-digest.md  # 原 pstack 24 条工程与设计原则精要（供精简 AGENTS.md 参考）
 └── skills/
-    ├── vt-series/            # 14 个 Vontean 私有工作流技能（含 vt-article-writing / vt-quick-visualize）
+    ├── vt-series/            # 15 个 Vontean 私有工作流技能（含 vt-article-writing / vt-work-sync / vt-quick-visualize）
     ├── design/               # 8 个设计、动效与视觉技能
     ├── ideation/             # 14 个构思、拷问、规划与 Agent 文档技能
     ├── writing/              # 1 个技术文档写作技能（technical-writing）
-    ├── code/                 # 14 个工程、架构与排雷技能（含自定义改写版）
+    ├── code/                 # 15 个工程、架构与排雷技能（含自定义改写版与 statechart）
     ├── tool/                 # 7 个实用工具类技能（wizard / teach / handoff / beautify-github-readme / why / how / bro）
     └── _disabled/            # 暂禁用归档区（同步时自动跳过）
 ```

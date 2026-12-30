@@ -1,0 +1,7 @@
+interface:
+  display_name: "VT Work Sync"
+  short_description: "异步协作三合一：长任务决策日志（decisions.tsv）、离开回来快速看图拍板、隔天跨会话找回进度"
+  default_prompt: "使用 $vt-work-sync 帮我快速对齐当前进度并列出需要我拍板的事项。"
+
+policy:
+  allow_implicit_invocation: false

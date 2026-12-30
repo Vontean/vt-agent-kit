@@ -1,0 +1,5 @@
+{
+  "name": "statechart-runner",
+  "private": true,
+  "type": "module"
+}

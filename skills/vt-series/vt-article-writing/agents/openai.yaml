@@ -1,0 +1,7 @@
+interface:
+  display_name: "VT Article Writing"
+  short_description: "中英文文章写作与深度去 AI 味（融合 Humanizer-zh 与 unslop），界面文案用 vt-copywrite"
+  default_prompt: "使用 $vt-article-writing 帮我打磨或改写这篇文章，去掉 AI 腔并保留真实人味。"
+
+policy:
+  allow_implicit_invocation: true

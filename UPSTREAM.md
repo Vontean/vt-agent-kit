@@ -4,10 +4,11 @@
 
 ---
 
-## 1. `skills/vt-series/`（Vontean 自研私有工作流 · 13 个）
+## 1. `skills/vt-series/`（Vontean 自研私有工作流 · 14 个）
 
 | 技能名 | 备注 / 历史独立仓库 |
 | :--- | :--- |
+| `vt-article-writing` | 融合 `op7418/Humanizer-zh`（中文去 AI 味与注入人味）与 `cursor/plugins#pstack/unslop`（英文去油腻 33 条），专攻文章/社媒/双语写作（界面文案由 `vt-copywrite` 负责） |
 | `vt-backlog-sync` | Jira → Notion 版本 Backlog 同步 |
 | `vt-component-builder` | 参考历史公开仓 `Vontean/Figma-Component-Builder` |
 | `vt-copywrite` | UX 文案与心智模型评审 |
@@ -59,7 +60,7 @@
 
 ---
 
-## 3. 设计 / 写作 / 工具 / 工程外部精选（11 个）
+## 3. 设计 / 工具 / 工程外部精选（10 个）
 
 | 技能名 | 本仓路径 | 上游来源 | 本地改写状态 |
 | :--- | :--- | :--- | :--- |
@@ -72,12 +73,26 @@
 | `gemini-frontend-design` | `skills/design/gemini-frontend-design` | 社区技能 | 原版 |
 | `impeccable` | `skills/design/impeccable` | 社区技能 | 原版 |
 | `beautify-github-readme` | `skills/tool/beautify-github-readme` | 社区技能 | 原版 |
-| `Humanizer-zh` | `skills/writing/Humanizer-zh` | `op7418/Humanizer-zh` | 原版 |
 | `reverse-engineer-anything` | `skills/code/reverse-engineer-anything` | 社区技能 | 原版 |
 
 ---
 
-## 4. `cursor/plugins#pstack` 补位技能
+## 4. `cursor/plugins#pstack` 上游精选技能（已收录 · 10 个）
 
 - **上游仓库**：`https://github.com/cursor/plugins/tree/main/pstack/skills`
-- **当前状态**：审视讨论中，入选技能将按分类移入本仓并在此登记。
+- **收录日期**：`2026-12-30`
+
+| 技能名 | 本仓路径 | 上游路径 | 本地改写状态 |
+| :--- | :--- | :--- | :--- |
+| `in-your-own-words` | `skills/ideation/in-your-own-words` | `pstack/skills/in-your-own-words` | 原版 |
+| `sharpen` | `skills/ideation/sharpen` | `pstack/skills/sharpen` | 原版 |
+| `reframe` | `skills/ideation/reframe` | `pstack/skills/reframe` | 原版 |
+| `interrogate` | `skills/ideation/interrogate` | `pstack/skills/interrogate` | 原版 |
+| `why` | `skills/tool/why` | `pstack/skills/why` | 原版 |
+| `how` | `skills/tool/how` | `pstack/skills/how` | 原版 |
+| `bro` | `skills/tool/bro` | `pstack/skills/bro` | 原版 |
+| `technical-writing` | `skills/writing/technical-writing` | `pstack/skills/technical-writing` | 原版 |
+| `blast-radius` | `skills/code/blast-radius` | `pstack/skills/blast-radius` | 原版 |
+| `correct` | `skills/code/correct` | `pstack/skills/correct` | 原版 |
+
+*(另有 `unslop` 已吸收并入 `skills/vt-series/vt-article-writing/references/en-unslop.md`；`statechart` 与 `ketchup`/`recall`/`show-me-your-work` 待下一轮确认后收录。)*

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Guizang PPT"
+  short_description: "生成横向翻页单文件 HTML 网页 PPT（电子杂志风 / 瑞士国际主义风）"
+  default_prompt: "使用 $guizang-ppt 生成单文件 HTML 横向翻页网页 PPT。"
+
+policy:
+  allow_implicit_invocation: false

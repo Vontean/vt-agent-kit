@@ -1,0 +1,92 @@
+/* 图片组、Mermaid 图与全屏查看。取值全部引用 tokens.css。 */
+
+/* ---------- 共用：图注与全屏按钮 ---------- */
+.vt-figure,.vt-diagram{margin:var(--space-6) 0 var(--space-7)}
+.vt-figure figcaption,.vt-diagram figcaption{display:flex;flex-wrap:wrap;gap:var(--space-1) var(--space-3);margin-top:var(--space-3);font-size:var(--text-sm);line-height:1.8;color:var(--color-text-muted)}
+.vt-figure figcaption strong,.vt-diagram figcaption strong{font-weight:500;color:var(--color-text)}
+.figure-zoom{position:absolute;top:var(--space-3);right:var(--space-3);z-index:2;display:flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid var(--color-line);border-radius:var(--radius-sm);background:var(--color-bg);color:var(--color-text-muted);opacity:0;transition:opacity var(--motion-fast),color var(--motion-fast)}
+.figure-zoom .icon{width:16px;height:16px}
+.figure-zoom:hover{color:var(--color-text)}
+.diagram-frame:hover .figure-zoom,.figure-zoom:focus-visible{opacity:1}
+@media(hover:none){.figure-zoom{opacity:1}}
+
+/* ---------- 图片组 ---------- */
+.figure-items{display:grid;gap:var(--figure-gap)}
+.vt-figure--grid .figure-items{grid-template-columns:repeat(var(--figure-columns,2),minmax(0,1fr))}
+.vt-figure--single .figure-items{grid-template-columns:minmax(0,1fr)}
+/* 横排：保持顺序，窄屏横向滚动而不是缩得过小。 */
+.vt-figure--row .figure-items{display:flex;overflow-x:auto;padding-bottom:var(--space-2);scroll-snap-type:x proximity;scrollbar-width:thin}
+.vt-figure--row .figure-item{flex:0 0 clamp(200px,calc((100% - var(--figure-gap)*2)/3),320px);scroll-snap-align:start}
+.figure-item{min-width:0}
+.figure-media{display:flex;align-items:center;justify-content:center;width:100%;padding:var(--space-4);border:0;border-radius:var(--figure-radius);background:var(--color-surface-soft);cursor:zoom-in;transition:background var(--motion-fast)}
+.figure-media:hover{background:var(--color-surface-active)}
+.figure-media img{display:block;max-width:100%;height:auto;max-height:560px;object-fit:contain;border-radius:var(--radius-xs)}
+.vt-figure--grid .figure-media,.vt-figure--row .figure-media{aspect-ratio:4/3}
+.vt-figure--grid .figure-media img,.vt-figure--row .figure-media img{max-height:100%}
+.figure-item-caption{display:flex;gap:var(--space-2);margin-top:var(--space-2);font-size:var(--text-xs);line-height:1.7;color:var(--color-text-muted)}
+.figure-number{flex-shrink:0;font-variant-numeric:tabular-nums;color:var(--color-text-subtle)}
+@media(max-width:1100px){.vt-figure--grid .figure-items{grid-template-columns:repeat(min(var(--figure-columns,2),2),minmax(0,1fr))}}
+@media(max-width:600px){.vt-figure--grid .figure-items{grid-template-columns:minmax(0,1fr)}.figure-media{padding:var(--space-3)}}
+
+/* ---------- Mermaid 图 ---------- */
+.diagram-frame{position:relative;padding:var(--figure-frame-padding);border-radius:var(--figure-radius);background:var(--color-surface-soft)}
+.diagram-canvas{cursor:zoom-in}
+/* qv 的变量映射到文档 token，明暗主题自动跟随。 */
+.vt-diagram .qv-mermaid,.vt-lightbox .qv-mermaid{
+  --foreground:var(--color-text);--background:var(--color-bg);--muted:var(--color-text-muted);--muted-foreground:var(--color-text-muted);
+  --border:var(--color-line);--secondary:var(--color-surface-soft);--secondary-foreground:var(--color-text);
+  --popover:var(--color-bg);--popover-foreground:var(--color-text);--viz-series-1:var(--color-text);
+  --viz-series-2:light-dark(rgb(243 136 59),rgb(245 154 86));
+  --viz-series-3:light-dark(rgb(93 201 119),rgb(116 213 139));
+  --viz-series-4:light-dark(rgb(235 119 177),rgb(240 143 192));
+  --viz-series-5:light-dark(rgb(155 121 236),rgb(170 145 239));
+  --viz-series-6:light-dark(rgb(58 185 177),rgb(90 203 194));
+  padding-top:0!important;font-family:var(--font-body);font-size:var(--text-md);line-height:1.5
+}
+.vt-diagram .qv-mermaid .node{cursor:inherit}
+.vt-diagram .diagram-scroll{scrollbar-width:thin}
+
+/* 入场：首次进入视口播放一次；节点从 .92 淡入，连线随后出现，总时长不超过 1200ms。 */
+.js .vt-diagram:not(.is-revealed) .node{opacity:0;transform:scale(.92)}
+.js .vt-diagram:not(.is-revealed) .wires,.js .vt-diagram:not(.is-revealed) .edge-label{opacity:0}
+.vt-diagram.is-revealed .node{transition:opacity var(--motion-medium) var(--ease-out) calc(var(--i,0)*var(--reveal-step,40ms)),transform var(--motion-medium) var(--ease-out) calc(var(--i,0)*var(--reveal-step,40ms))!important}
+.vt-diagram.is-revealed .wires,.vt-diagram.is-revealed .edge-label{transition:opacity 480ms var(--ease-out) var(--reveal-wires,240ms)!important}
+@media(prefers-reduced-motion:reduce){.js .vt-diagram:not(.is-revealed) .node,.js .vt-diagram:not(.is-revealed) .wires,.js .vt-diagram:not(.is-revealed) .edge-label{opacity:1;transform:none}}
+@media(max-width:600px){.diagram-frame{padding:var(--space-4)}}
+
+/* ---------- 全屏查看 ---------- */
+html.lightbox-open{overflow:hidden}
+.vt-lightbox{position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--color-overlay);color:var(--color-text);opacity:0;transition:opacity var(--motion-fast) var(--ease-out),display var(--motion-fast) allow-discrete,overlay var(--motion-fast) allow-discrete}
+.vt-lightbox[open]{opacity:1}
+@starting-style{.vt-lightbox[open]{opacity:0}}
+.vt-lightbox::backdrop{background:transparent}
+.lightbox-bar{position:absolute;inset:0 0 auto;display:flex;align-items:center;gap:var(--space-4);padding:var(--space-4) var(--space-6);z-index:2}
+.lightbox-title{flex:1;min-width:0;font-size:var(--text-md);font-weight:500;line-height:1.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lightbox-count{font-size:var(--text-xs);color:var(--color-text-muted);font-variant-numeric:tabular-nums}
+.lightbox-bar button,.lightbox-nav{display:flex;align-items:center;justify-content:center;width:var(--control-size);height:var(--control-size);padding:0;border:0;border-radius:var(--control-radius);background:transparent;color:var(--color-text-muted);transition:background var(--motion-fast),color var(--motion-fast)}
+.lightbox-bar button:hover,.lightbox-nav:hover{background:var(--color-surface-active);color:var(--color-text)}
+.lightbox-bar button:focus-visible,.lightbox-nav:focus-visible{outline:2px solid var(--color-text);outline-offset:2px}
+.lightbox-nav{position:absolute;top:50%;z-index:2;transform:translateY(-50%)}
+.lightbox-nav[data-step="-1"]{left:var(--space-4)}
+.lightbox-nav[data-step="1"]{right:var(--space-4)}
+.lightbox-nav[hidden]{display:none}
+.lightbox-stage{position:absolute;inset:72px var(--lightbox-padding) var(--lightbox-padding);display:flex;justify-content:safe center;align-items:safe center;overflow:auto;scrollbar-width:thin}
+.lightbox-stage>*{flex-shrink:0;transform:scale(.96);transition:transform var(--motion-medium) var(--ease-out)}
+.vt-lightbox[open] .lightbox-stage>*{transform:none}
+@starting-style{.vt-lightbox[open] .lightbox-stage>*{transform:scale(.96)}}
+.lightbox-stage img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:var(--radius-sm);background:var(--color-bg);cursor:zoom-in}
+.lightbox-stage img.is-actual{max-width:none;max-height:none;cursor:zoom-out}
+.lightbox-diagram{position:relative;cursor:zoom-in}
+.lightbox-diagram.is-actual{cursor:zoom-out}
+.lightbox-diagram .qv-mermaid{position:absolute;top:0;left:0;transform-origin:0 0}
+.lightbox-diagram .diagram-scroll{overflow:visible}
+@media(max-width:600px){.vt-lightbox{--lightbox-padding:var(--space-4)}.lightbox-bar{padding:var(--space-3) var(--space-4)}.lightbox-nav[data-step="-1"]{left:var(--space-1)}.lightbox-nav[data-step="1"]{right:var(--space-1)}}
+@media(prefers-reduced-motion:reduce){.vt-lightbox,.lightbox-stage>*{transition:none}}
+
+@media print{
+  .figure-zoom{display:none}
+  .vt-figure,.vt-diagram{break-inside:avoid}
+  .vt-figure--row .figure-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));overflow:visible}
+  .diagram-frame{padding:var(--space-4)}
+  .vt-diagram .diagram-scroll{overflow:visible}
+}

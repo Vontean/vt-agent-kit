@@ -1,0 +1,4 @@
+interface:
+  display_name: "vt-copywrite"
+  short_description: "Review UX copy, labels, messages, and whether users form the right mental model."
+  default_prompt: "Review this product copy for clarity, user mental model, decision support, and recovery language."

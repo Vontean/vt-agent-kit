@@ -1,0 +1,77 @@
+/* 轻筛选组（filter-group）与分层规格卡（spec-card）。遵循 VT Doc token 与平面黑白风格。 */
+
+/* ---------- 轻筛选 Tabs（沿用原生 .segmented 胶囊分段语言） ---------- */
+.vt-filter-group{margin:var(--space-5) 0 var(--space-6)}
+.vt-filter-bar{display:inline-flex;flex-wrap:wrap;gap:3px;padding:3px;margin-bottom:var(--space-6);background:var(--color-surface-soft);border:1px solid var(--color-line);border-radius:var(--radius-pill)}
+.filter-pill{appearance:none;display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border:1px solid transparent;border-radius:var(--radius-pill);background:transparent;color:var(--color-text-muted);font:inherit;font-size:var(--text-sm);font-weight:400;line-height:1.5;cursor:pointer;transition:background var(--motion-fast),color var(--motion-fast),border-color var(--motion-fast)}
+.filter-pill:hover{color:var(--color-text)}
+.filter-pill:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.filter-pill[aria-pressed="true"]{background:var(--color-bg);color:var(--color-text);border-color:var(--color-line);font-weight:500}
+.filter-count{font-size:var(--text-xs);color:var(--color-text-subtle);font-variant-numeric:tabular-nums}
+.filter-pill[aria-pressed="true"] .filter-count{color:var(--color-text-muted)}
+.vt-filter-body{display:flex;flex-direction:column;gap:var(--space-6)}
+.filter-empty{margin:var(--space-4) 0 0;padding:var(--space-6);text-align:center;font-size:var(--text-sm);color:var(--color-text-muted);border:1px dashed var(--color-line-strong);border-radius:var(--radius-md)}
+
+/* ---------- 分层规格卡（对齐 card spacious + inset-panel + figure-media） ---------- */
+.spec-card{background:var(--color-bg);border:1px solid var(--color-line);border-radius:var(--card-radius);padding:var(--card-padding);scroll-margin-top:100px}
+.spec-card-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--space-2) var(--space-4);padding-bottom:var(--space-5);margin-bottom:var(--space-6);border-bottom:1px solid var(--color-line)}
+.full-document .spec-card-head h3,.full-document .spec-card-head h4{margin:0;font-size:var(--text-xl);font-weight:500;line-height:1.5;color:var(--color-text)}
+.spec-card-meta{font-size:var(--text-sm);color:var(--color-text-muted)}
+
+/* 可选左侧参考图：有 media 时两栏，无 media 时单栏铺满。 */
+.spec-card-body{display:grid;grid-template-columns:minmax(0,1fr)}
+.spec-card--with-media .spec-card-body{grid-template-columns:196px minmax(0,1fr);gap:var(--space-7);align-items:start}
+.spec-card-media{display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
+.spec-media-btn{display:flex;align-items:center;justify-content:center;width:100%;padding:var(--space-3);border:0;border-radius:var(--figure-radius);background:var(--color-surface-soft);cursor:zoom-in;transition:background var(--motion-fast)}
+.spec-media-btn:hover{background:var(--color-surface-active)}
+.spec-media-btn:focus-visible{outline:2px solid var(--color-focus);outline-offset:2px}
+.spec-media-btn img{display:block;width:100%;height:auto;max-height:360px;object-fit:contain;border-radius:var(--radius-xs)}
+.spec-media-caption{font-size:var(--text-xs);line-height:1.6;color:var(--color-text-muted);text-align:center}
+
+/* 主线正常态与异常边界态分层 */
+.spec-card-zones{min-width:0;display:flex;flex-direction:column;gap:var(--space-6)}
+.spec-zone--soft{padding:var(--panel-padding);background:var(--color-surface-soft);border-radius:var(--panel-radius)}
+.spec-zone-head{font-size:var(--text-xs);font-weight:500;color:var(--color-text-muted);margin-bottom:var(--space-3)}
+
+.spec-item{display:grid;grid-template-columns:148px minmax(0,1fr);gap:var(--space-2) var(--space-4);padding:var(--space-4) 0;border-top:1px solid var(--color-line);align-items:start}
+.spec-item:first-child{border-top:0;padding-top:0}
+.spec-item:last-child{padding-bottom:0}
+.spec-item-head{display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-2);min-width:0}
+.spec-item-title{font-size:var(--text-md);font-weight:500;line-height:1.5;color:var(--color-text)}
+.spec-item-badges{display:flex;flex-wrap:wrap;gap:var(--space-1)}
+
+/* 安静描边微徽标（对齐原生 .badge 胶囊语言） */
+.spec-badge{display:inline-block;border-radius:var(--radius-pill);font-size:var(--text-2xs);font-weight:500;padding:1px 9px;line-height:1.6}
+.spec-badge--strong{background:var(--color-bg);color:var(--color-text);border:1px solid var(--color-line-strong)}
+.spec-badge--dashed{background:transparent;color:var(--color-text-muted);border:1px dashed var(--color-line-strong)}
+.spec-badge--subtle{background:transparent;color:var(--color-text-muted);border:1px solid var(--color-line)}
+
+.spec-item-body{min-width:0}
+.spec-item-meta{font-size:var(--text-xs);line-height:1.7;color:var(--color-text-muted);margin-bottom:var(--space-1)}
+.spec-item-text{font-size:var(--text-md);line-height:1.85;color:var(--color-text-body)}
+
+@media(max-width:820px){
+  .spec-card--with-media .spec-card-body{grid-template-columns:minmax(0,1fr);gap:var(--space-5)}
+  .spec-card-media{flex-direction:row;justify-content:flex-start;gap:var(--space-3)}
+  .spec-media-btn{width:104px;flex-shrink:0;padding:var(--space-2)}
+  .spec-media-btn img{max-height:160px}
+  .spec-media-caption{text-align:left}
+}
+
+@media(max-width:600px){
+  .spec-card{padding:var(--space-5)}
+  .spec-card-head{padding-bottom:var(--space-4);margin-bottom:var(--space-5)}
+  .full-document .spec-card-head h3,.full-document .spec-card-head h4{font-size:18px}
+  .spec-zone--soft{padding:var(--space-4)}
+  .spec-item{grid-template-columns:minmax(0,1fr);gap:var(--space-1)}
+  .spec-item-head{flex-direction:row;flex-wrap:wrap;align-items:center;gap:var(--space-2)}
+}
+
+@media print{
+  .vt-filter-bar,.filter-empty{display:none!important}
+  .spec-card{padding:var(--space-5);break-inside:avoid}
+  .spec-card--with-media .spec-card-body{grid-template-columns:160px minmax(0,1fr);gap:var(--space-5)}
+  .spec-zone--soft{padding:var(--space-4)}
+  .spec-item{padding-block:var(--space-3)}
+  .spec-item-text{font-size:9.5pt}
+}

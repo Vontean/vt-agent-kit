@@ -1,0 +1,8 @@
+# 本地需求材料与整理结果：只在本机使用，不进仓库
+docs/
+
+# 系统文件
+__pycache__/
+*.pyc
+.DS_Store
+.claude/

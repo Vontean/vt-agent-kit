@@ -1,0 +1,41 @@
+[
+  {"type":"section","id":"section-1","number":"1","title":"正文","children":[
+    {"type":"markdown","source":"段落 **重点** 与 `code`。"},
+    {"type":"callout","source":"提示"},
+    {"type":"grid","variant":"bento","children":[
+      {"type":"field","variant":"featured","label":"目标","body":"Bento 统一灰底。"},
+      {"type":"field","label":"规则","body":"两列齐平。"},
+      {"type":"field","label":"主题","body":"明暗适配。"},
+      {"type":"field","label":"导出","body":"单文件自包含。"}
+    ]},
+    {"type":"table","variant":"two-column","source":"| 项 | 说明 |\n| --- | --- |\n| A | B |"},
+    {"type":"subsection","id":"sub-1-1","title":"图片","children":[
+      {"type":"figure","title":"单张","images":[{"src":"./sample.png","alt":"示例","caption":"说明"}]},
+      {"type":"figure","layout":"row","images":[{"src":"./sample.png","alt":"一","caption":"第一屏"},{"src":"./sample.png","alt":"二","caption":"第二屏"}]}
+    ]}
+  ]},
+  {"type":"section","id":"section-2","number":"2","title":"页面与状态","children":[
+    {"type":"steps","label":"版本演进","items":[
+      {"label":"一期","title":"基础通行证","description":"完成 **创建与分享**"},
+      {"label":"二期","title":"长效档位","description":"待固件支持","future":true}
+    ]},
+    {"type":"filter-group","label":"状态筛选","filters":[
+      {"id":"all","label":"全部"},
+      {"id":"pending","label":"仅看待定","tags":["pending"]}
+    ],"children":[
+      {"type":"spec-card","id":"sub-2-1","title":"2.1 主页（带图）","meta":"入口：首页","media":{"src":"./sample.png","alt":"主页线框","caption":"主页线框"},"groups":[
+        {"title":"正常态","tone":"default","items":[
+          {"title":"默认","badges":["已定"],"tags":["settled"],"meta":"触发：在线","body":"正常内容。"}
+        ]},
+        {"title":"异常态","tone":"soft","items":[
+          {"title":"离线","badges":["待定"],"tags":["pending","edge"],"meta":"触发：离线","body":"离线提示。"}
+        ]}
+      ]},
+      {"type":"spec-card","id":"sub-2-2","title":"2.2 详情（无图）","meta":"入口：列表点击","groups":[
+        {"title":"正常态","tone":"default","items":[
+          {"title":"生效中","badges":["已定"],"tags":["settled"],"meta":"触发：有效期内","body":"展示详情。"}
+        ]}
+      ]}
+    ]}
+  ]}
+]

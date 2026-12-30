@@ -1,0 +1,5 @@
+interface:
+  display_name: "VT Figma UX Composing"
+  short_description: "按泳道排版、自适应 Trigger 与规范 Annotation 编排 Figma WorkSpace UX 交互稿"
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,4 @@
+interface:
+  display_name: "VT Design MD"
+  short_description: "从设计证据提炼视觉语义、设计 token 与实现共享的 DESIGN.md 契约"
+  default_prompt: "使用 $vt-design-md，根据当前设计依据创建或更新 DESIGN.md，沿用已有体系并标明待定项。"

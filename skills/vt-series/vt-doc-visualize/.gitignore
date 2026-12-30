@@ -1,0 +1,11 @@
+# 本地署名配置、需求文档与生成物：只在本机使用，不进仓库
+profile.json
+docs/
+.cache/
+
+# 依赖与系统文件
+node_modules/
+__pycache__/
+*.pyc
+.DS_Store
+.claude/

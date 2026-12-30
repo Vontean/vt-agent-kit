@@ -1,0 +1,17 @@
+/* 保留原片灰底与白猫的明度差；署名作为画面左下角的落款。 */
+.full-document .section-collapsible{border-bottom:0}
+.full-document .personal-footer{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,1.5fr);align-items:end;gap:0;padding:24px 0 0;margin-top:8px;overflow:hidden;background:var(--bg);border:0}
+.footer-scene{position:relative;min-width:0;padding-bottom:24px}
+.footer-cat{display:block;position:relative;width:100%;height:520px;padding:0;border:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.footer-cat canvas{display:block;width:100%;height:100%}
+.footer-cat:focus-visible{outline:1px solid var(--muted);outline-offset:-4px;border-radius:var(--radius-sm)}
+.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin:32px 0 56px 40px;font-style:normal;font-size:13px;line-height:1.6;color:var(--charcoal)}
+.footer-author{font-size:18px;font-weight:500;color:var(--ink)}
+.footer-contact a{color:var(--charcoal);text-decoration:none}
+.footer-contact a:hover{text-decoration:underline;text-underline-offset:4px}
+.footer-contact time,.footer-credit{font-size:12px;color:var(--muted)}
+.footer-contact time{font-variant-numeric:tabular-nums;margin-top:8px}
+.footer-contact time:first-child{margin-top:0}
+@media(max-width:600px){.full-document .personal-footer{grid-template-columns:1fr;padding-top:16px}.footer-contact{grid-row:2;margin:8px 24px 28px}.footer-scene{grid-row:1}.footer-cat{height:auto;aspect-ratio:728/788;margin-top:0}.footer-cat-visual{width:100%;max-width:none}}
+@media print{.full-document .personal-footer{break-inside:avoid;margin-top:24px;grid-template-columns:1fr 1fr}.footer-contact{margin:24px 0;font-size:11px}.footer-author{font-size:15px}.personal-footer .footer-contact a{display:block!important}.footer-cat{height:240px}.footer-cat video,.footer-hint,.footer-pause{display:none}}
+.full-document .personal-footer:not(:has(.footer-scene)){grid-template-columns:1fr}

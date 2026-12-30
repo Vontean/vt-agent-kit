@@ -1,0 +1,7 @@
+interface:
+  display_name: "VT Backlog Sync"
+  short_description: "从指定 Jira 版本同步 assignee 需求到 Notion Backlog/Projects"
+  default_prompt: "使用 $vt-backlog-sync 将 Jira 指定版本中分配给我的需求同步到 Notion Backlog。"
+
+policy:
+  allow_implicit_invocation: false

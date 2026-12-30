@@ -1,0 +1,39 @@
+/* Bento 网格（info-grid）：按子项数量自适应分栏，统一为一致灰底并对齐字号与边距。 */
+
+.info-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin-top:var(--space-4)}
+@media screen and (min-width:1101px){
+  .info-grid:has(>dl:only-child){grid-template-columns:minmax(0,1fr)}
+  .info-grid:has(>dl:nth-child(2):last-child),.info-grid:has(>dl:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info-grid:has(>dl:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}
+  .info-grid:has(>dl:nth-child(5):last-child)>dl{grid-column:span 2}
+  .info-grid:has(>dl:nth-child(5):last-child)>dl:nth-child(-n+2){grid-column:span 3}
+}
+
+.info-grid>dl,.full-document .info-grid>dl.featured-field{display:flex;flex-direction:column;margin:0;padding:var(--panel-padding);background:var(--color-surface-soft);border:0;border-radius:var(--panel-radius);min-width:0}
+
+.info-grid dt{margin:0 0 var(--space-2);color:var(--color-text);font-weight:600;font-size:var(--text-xs)}
+.info-grid dd,.full-document .info-grid .featured-field dd{margin:0;font-size:var(--text-md);line-height:1.8;color:var(--color-text-body)}
+
+@media(max-width:1100px){
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .info-grid:has(>dl:only-child){grid-template-columns:minmax(0,1fr)}
+  .info-grid>dl,.full-document .info-grid>dl.featured-field{grid-column:auto}
+  .info-grid>dl:nth-child(odd):last-child{grid-column:1/-1}
+}
+
+@media(max-width:600px){
+  .info-grid,.info-grid:has(>dl:only-child){grid-template-columns:minmax(0,1fr)}
+  .info-grid>dl,.full-document .info-grid>dl.featured-field,.info-grid>dl:nth-child(odd):last-child{grid-column:auto;margin:0;padding:var(--space-5)}
+  .full-document .info-grid .featured-field dd{font-size:var(--text-md)}
+}
+
+@media print{
+  .info-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3)}
+  .info-grid:has(>dl:only-child){grid-template-columns:minmax(0,1fr)}
+  .info-grid>dl,.full-document .info-grid>dl.featured-field{grid-column:auto;margin:0;padding:var(--space-4);break-inside:avoid}
+  .info-grid>dl:nth-child(odd):last-child{grid-column:1/-1}
+  .info-grid dd,.full-document .info-grid .featured-field dd{font-size:10pt}
+}
+
+/* 序号继承正文首行的实际行高，使不同字号的视觉中心对齐。 */
+@media print{.full-document .numbered-list li{line-height:1.75em}}

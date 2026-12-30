@@ -1,0 +1,84 @@
+# 上游来源与改写台账（UPSTREAM）
+
+记录本仓库中每个技能的来源仓库、原始路径及本地自定义情况，方便日后与上游做 diff 跟进而不覆盖个人改写。
+
+---
+
+## 1. `skills/vt-series/`（Vontean 自研私有工作流 · 13 个）
+
+| 技能名 | 备注 / 历史独立仓库 |
+| :--- | :--- |
+| `vt-backlog-sync` | Jira → Notion 版本 Backlog 同步 |
+| `vt-component-builder` | 参考历史公开仓 `Vontean/Figma-Component-Builder` |
+| `vt-copywrite` | UX 文案与心智模型评审 |
+| `vt-design-md` | 参考历史公开仓 `Vontean/vt-design-md` |
+| `vt-design-walkthrough` | 参考历史公开仓 `Vontean/vt-design-walkthrough`（含本地最新修改） |
+| `vt-doc-visualize` | 参考历史私有仓 `Vontean/vt-doc-visualize`（本地 `engine/node_modules`、`profile.json`、`docs/` 已 `.gitignore`） |
+| `vt-figma-comment-writeback` | 参考历史公开仓 `Vontean/figma-copy-comment-resolver` |
+| `vt-figma-ux-composing` | 参考历史私有仓 `Vontean/FigmaUXCompose` |
+| `vt-notion-layout` | 参考历史公开仓 `Vontean/Notion-VT-Skills` |
+| `vt-prd-organize` | 参考历史私有仓 `Vontean/vt-prd-organize`（含本地最新修改，`docs/` 已 `.gitignore`） |
+| `vt-token-naming` | Reference / System / Component Token 命名与 Figma Variables 校验 |
+| `vt-ux-spec-organize` | Figma 交互稿按 Vontean 制图习惯整理 |
+| `vt-weekly-report` | HN 项目周报生成（显式调用） |
+
+---
+
+## 2. `mattpocock/skills` 上游技能（全量保留 · 24 个）
+
+- **上游仓库**：`https://github.com/mattpocock/skills`
+- **收录日期**：`2026-12-30`
+- **说明**：完全沿用 Matt 原始技能名，按职责归入 `thinking/`、`writing/`、`code/`，可在总仓自由改写。
+
+| 技能名 | 本仓路径 | 上游路径 | 本地改写状态 |
+| :--- | :--- | :--- | :--- |
+| `grilling` | `skills/thinking/grilling` | `skills/productivity/grilling` | 原版 |
+| `grill-me` | `skills/thinking/grill-me` | `skills/productivity/grill-me` | 原版（快捷入口 → `grilling`） |
+| `grill-with-docs` | `skills/thinking/grill-with-docs` | `skills/engineering/grill-with-docs` | 原版（组合入口 → `grilling` + `domain-modeling`） |
+| `domain-modeling` | `skills/thinking/domain-modeling` | `skills/engineering/domain-modeling` | 原版 |
+| `prototype` | `skills/thinking/prototype` | `skills/engineering/prototype` | 原版 |
+| `to-spec` | `skills/thinking/to-spec` | `skills/engineering/to-spec` | 原版 |
+| `to-questionnaire` | `skills/thinking/to-questionnaire` | `skills/productivity/to-questionnaire` | 原版 |
+| `handoff` | `skills/thinking/handoff` | `skills/productivity/handoff` | 原版 |
+| `teach` | `skills/thinking/teach` | `skills/productivity/teach` | 原版 |
+| `wait-what` | `skills/thinking/wait-what` | `skills/productivity/wait-what` | 原版 |
+| `writing-for-agents` | `skills/writing/writing-for-agents` | `skills/productivity/writing-for-agents` | 原版 |
+| `improve-codebase-architecture` | `skills/code/improve-codebase-architecture` | `skills/engineering/improve-codebase-architecture` | **自定义改写**（Vontean 已按个人习惯改写，跟进上游时需手动合并） |
+| `code-review` | `skills/code/code-review` | `skills/engineering/code-review` | 原版 |
+| `codebase-design` | `skills/code/codebase-design` | `skills/engineering/codebase-design` | 原版 |
+| `diagnosing-bugs` | `skills/code/diagnosing-bugs` | `skills/engineering/diagnosing-bugs` | 原版 |
+| `implement` | `skills/code/implement` | `skills/engineering/implement` | 原版 |
+| `implement-spec` | `skills/code/implement-spec` | `skills/engineering/implement-spec` | 原版 |
+| `pr` | `skills/code/pr` | `skills/engineering/pr` | 原版 |
+| `retro` | `skills/code/retro` | `skills/engineering/retro` | 原版 |
+| `tdd` | `skills/code/tdd` | `skills/engineering/tdd` | 原版 |
+| `to-tickets` | `skills/code/to-tickets` | `skills/engineering/to-tickets` | 原版 |
+| `triage` | `skills/code/triage` | `skills/engineering/triage` | 原版 |
+| `wayfinder` | `skills/code/wayfinder` | `skills/engineering/wayfinder` | 原版 |
+| `wizard` | `skills/code/wizard` | `skills/engineering/wizard` | 原版 |
+
+---
+
+## 3. 设计 / 写作 / 工程外部精选（12 个）
+
+| 技能名 | 本仓路径 | 上游来源 | 本地改写状态 |
+| :--- | :--- | :--- | :--- |
+| `animation-vocabulary` | `skills/design/animation-vocabulary` | `emilkowalski/skills` | 原版 |
+| `emil-design-eng` | `skills/design/emil-design-eng` | `emilkowalski/skills` | 原版 |
+| `review-animations` | `skills/design/review-animations` | `emilkowalski/skills` | 原版 |
+| `figma-freeflow` | `skills/design/figma-freeflow` | `Vontean/Freeflow` | 自研 |
+| `quick-visualize` | `skills/design/quick-visualize` | `Vontean/Codex-VT-Quick-Visualize` | 自研 |
+| `guizang-ppt` | `skills/design/guizang-ppt` | `op7418/guizang-ppt-skill` | **自定义**：改为全 Harness 仅显式调用（`disable-model-invocation: true` + `agents/openai.yaml`） |
+| `nuyoah-image-reverse-prompt` | `skills/design/nuyoah-image-reverse-prompt` | `nuyoah-ai-works/nuyoah-image-reverse-prompt` | 原版 |
+| `beautify-github-readme` | `skills/design/beautify-github-readme` | 社区技能 | 原版 |
+| `gemini-frontend-design` | `skills/design/gemini-frontend-design` | 社区技能 | 原版 |
+| `impeccable` | `skills/design/impeccable` | 社区技能 | 原版 |
+| `Humanizer-zh` | `skills/writing/Humanizer-zh` | `op7418/Humanizer-zh` | 原版 |
+| `reverse-engineer-anything` | `skills/code/reverse-engineer-anything` | 社区技能 | 原版 |
+
+---
+
+## 4. `cursor/plugins#pstack` 补位技能
+
+- **上游仓库**：`https://github.com/cursor/plugins/tree/main/pstack/skills`
+- **当前状态**：待全量审视后，将 Matt Pocock 未覆盖且值得保留的技能移入本仓对应分类，并在此登记。

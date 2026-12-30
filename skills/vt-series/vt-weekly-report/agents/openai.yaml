@@ -1,0 +1,8 @@
+interface:
+  display_name: "VT Weekly Report"
+  short_description: "基于 HN Backlog/Projects 版本时间与最新进展整理个人周报"
+  default_prompt: "使用 $vt-weekly-report 整理本周 HN Weekly Report 的 This Week / Next Steps / Blockers。"
+
+policy:
+  allow_implicit_invocation: false
+

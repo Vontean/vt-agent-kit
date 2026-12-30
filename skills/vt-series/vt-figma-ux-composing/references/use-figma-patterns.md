@@ -1,15 +1,15 @@
-# Reliable `use_figma` Patterns for UX Composing
+# `use_figma` 稳定施工模式
 
-## 1. Preserving User Edits Before Mutating
+## 1. 变更前只读盘点，保护手工改动
 
-When a `WorkSpace` already exists:
-1. Run a read-only `use_figma` inventory first returning every child's `id`, `name`, `type`, `x`, `y`, `width`, `height`, and Annotation/Scenario texts.
-2. Patch only target lanes or append below/beside untouched lanes. Never delete and recreate the entire `WorkSpace` once the user has edited nodes inside it.
-3. Re-compute `maxContentRight` across all non-bar children before resizing Scenario bars so user-added frames on the right remain inside the bars.
+当 `WorkSpace` 已存在时：
+1. 先跑一次只读 `use_figma` 盘点脚本，输出全部子节点的 `id`、`name`、`type`、`x`、`y`、`width`、`height` 以及 `UX Annotation` / 场景条文本。
+2. 仅对目标泳道打增量补丁，或在未改动泳道的下方/旁侧追加；保留用户已编辑过的既有节点，避免整区删重建。
+3. 拉伸场景条前，基于全部非标题条子节点重新计算 `maxContentRight`，确保用户手工加在右侧的页面始终落在场景条内。
 
-## 2. Font Loading & `Noto Sans SC` Annotations
+## 2. 字体加载与 `Noto Sans SC` 注释容错
 
-Local macOS fonts (such as `Alibaba PuHuiTi 2.0` or `SF Pro`) may be unavailable in the cloud `use_figma` sandbox and throw on mutation:
+云端 `use_figma` 沙箱可能缺少本机 macOS 字体（如 `Alibaba PuHuiTi 2.0`、`SF Pro`），直接改字会抛错，统一用回退加载函数写入：
 
 ```js
 const regularFont = { family: "Noto Sans SC", style: "Regular" };
@@ -37,25 +37,25 @@ async function safeSetText(textNode, str, targetFont = null) {
 }
 ```
 
-For `UX Annotation 交互描述`, assign `boldFont` (`Noto Sans SC Bold`) to title (`ts[0]`) and `regularFont` (`Noto Sans SC Regular`) to body (`ts[1]`).
+对于 `UX Annotation 交互描述`，标题（`ts[0]`）统一设 `boldFont`（`Noto Sans SC Bold`），正文（`ts[1]`）统一设 `regularFont`（`Noto Sans SC Regular`）。
 
-## 3. Mutating Text Inside Nested Component Instances
+## 3. 修改嵌套组件实例内的文案
 
-Many TP Design components (`Header`, `Fixed Toast`, `List`, `UX Annotation`) bind visible strings via `componentProperties`. Changing nested `TEXT.characters` alone can leave bound properties unchanged:
+TP Design 常见组件（`Header`、`Fixed Toast`、`List`、`UX Annotation`）的可见文字多绑定在 `componentProperties` 上，单改子层 `TEXT.characters` 会被属性覆盖：
 
-1. **Inspect and patch `inst.componentProperties` first** for every nested `INSTANCE` (loading all fonts inside `inst` before calling `inst.setProperties(patch)`).
-2. **Fall back to direct `TEXT` node mutation** for overridden/unbound text (e.g., `Alert` titles/buttons overridden inline).
-3. Filter visible text layers (`t.visible`) when cloning screens so hidden placeholder strings are never corrupted.
+1. 对每个嵌套 `INSTANCE`，**先检查并写入 `inst.componentProperties`**（调用 `inst.setProperties(patch)` 前先加载实例内所有字体）。
+2. 对未绑定属性的覆写文本（如内联修改过的 `Alert` 标题或按钮），再回退到直接修改 `TEXT` 节点。
+3. 克隆页面改字时只处理可见文本层（`t.visible`），避免误改隐藏占位层。
 
-## 4. `Trigger` Variant Ordering & Sizing
+## 4. `Trigger` 变体设置顺序与最小宽度
 
-When configuring `Trigger`:
-1. Call `tr.setProperties({ "样式": "Default", "显示跳转流程": ..., "显示条件": ... })` **first** (switching variants resets internal sub-layers).
-2. Call `tr.resize(width, tr.height)` next.
-3. Load fonts on newly revealed `TEXT` nodes (`n.visible === true`), then write wrapped text (`\n`).
-4. Note: `Trigger` renders `[dot]──[black capsule]──▶ [condition text]`. Both left and right orange line segments shrink if `width` is tight; keep `label-only >= 236px` and `label+condition >= 356px`.
+配置 `Trigger` 实例严格按以下顺序执行：
+1. **先切变体**：调用 `tr.setProperties({ "样式": "Default", "显示跳转流程": ..., "显示条件": ... })`（切换变体会重置内部子图层）。
+2. **再设宽度**：调用 `tr.resize(width, tr.height)`。
+3. **最后写字**：对新显露的可见文本节点（`n.visible === true`）加载字体并写入带 `\n` 换行的文本。
+4. `Trigger` 渲染结构为 `[dot]──[black capsule]──▶ [condition text]`，宽度偏紧会压缩两侧橙色线段；保持 `仅标签 >= 236px`、`标签 + 条件 >= 356px`。
 
-## 5. Transparent Auto-Layout & Native Annotations
+## 5. 透明 Auto-Layout 与清理原生标注
 
-- Newly created `figma.createAutoLayout()` frames default to a white solid fill; set `frame.fills = []` explicitly when wrapping cards or layout groups.
-- When replacing legacy Figma native `annotations` with `UX Annotation` cards, clear `node.annotations = []` if present so old markers do not clutter dev inspection.
+- 新建 `figma.createAutoLayout()` 容器默认带白色填充，用于包裹卡片或编组时显式设置 `frame.fills = []`。
+- 用 `UX Annotation` 替代旧版 Figma 原生标注后，执行 `node.annotations = []` 清空旧标记，保持开发评审视图整洁。

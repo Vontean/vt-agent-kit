@@ -92,7 +92,7 @@
 | `why` | `skills/tool/why` | `pstack/skills/why` | 原版 |
 | `how` | `skills/tool/how` | `pstack/skills/how` | 原版 |
 | `bro` | `skills/tool/bro` | `pstack/skills/bro` | 原版 |
-| `technical-writing` | `skills/writing/technical-writing` | `pstack/skills/technical-writing` | 原版 |
+| `technical-writing` | `skills/tool/technical-writing` | `pstack/skills/technical-writing` | 原版 |
 | `blast-radius` | `skills/code/blast-radius` | `pstack/skills/blast-radius` | 原版 |
 | `correct` | `skills/code/correct` | `pstack/skills/correct` | 原版 |
 | `statechart` | `skills/code/statechart` | `pstack/skills/statechart` | **自定义**：移除 2.7MB `scripts/test/` 与 `cursor` 包名元数据；渲染层优先接入 `qv-mermaid` / `$vt-quick-visualize` 并保留 Pele SVG 降级 |

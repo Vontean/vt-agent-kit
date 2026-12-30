@@ -25,9 +25,8 @@ vt-skills/
     ├── vt-series/            # 15 个 Vontean 私有工作流技能（含 vt-article-writing / vt-work-sync / vt-quick-visualize）
     ├── design/               # 8 个设计、动效与视觉技能
     ├── ideation/             # 14 个构思、拷问、规划与 Agent 文档技能
-    ├── writing/              # 1 个技术文档写作技能（technical-writing）
     ├── code/                 # 15 个工程、架构与排雷技能（含自定义改写版与 statechart）
-    ├── tool/                 # 7 个实用工具类技能（wizard / teach / handoff / beautify-github-readme / why / how / bro）
+    ├── tool/                 # 8 个实用工具与技术文档技能（wizard / teach / handoff / beautify-github-readme / why / how / bro / technical-writing）
     └── _disabled/            # 暂禁用归档区（同步时自动跳过）
 ```
 

@@ -13,4 +13,5 @@ __pycache__/
 # Local private/generated files inside specific vt skills
 skills/vt-series/vt-doc-visualize/profile.json
 skills/vt-series/vt-doc-visualize/docs/
-skills/vt-series/vt-prd-organize/docs/
+skills/vt-series/vt-prd-organize/docs/*
+!skills/vt-series/vt-prd-organize/docs/.gitkeep

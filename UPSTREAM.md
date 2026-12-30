@@ -4,7 +4,7 @@
 
 ---
 
-## 1. `skills/vt-series/`（Vontean 自研私有工作流 · 13 个）
+## 1. `skills/vt-series/`（Vontean 自研私有工作流 · 12 个）
 
 | 技能名 | 备注 / 历史独立仓库 |
 | :--- | :--- |
@@ -19,7 +19,6 @@
 | `vt-notion-layout` | 参考历史公开仓 `Vontean/Notion-VT-Skills` |
 | `vt-prd-organize` | 参考历史私有仓 `Vontean/vt-prd-organize`（含本地最新修改，`docs/` 已 `.gitignore`） |
 | `vt-token-naming` | Reference / System / Component Token 命名与 Figma Variables 校验 |
-| `vt-ux-spec-organize` | Figma 交互稿按 Vontean 制图习惯整理 |
 | `vt-weekly-report` | HN 项目周报生成（显式调用） |
 
 ---

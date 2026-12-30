@@ -20,7 +20,7 @@ vt-skills/
 ├── SYNC.md                   # 给 Agent 使用的同步规程提示词（先预览差异再执行，防误伤）
 ├── UPSTREAM.md               # 上游来源、同步日期与本地自定义改写台账
 └── skills/
-    ├── vt-series/            # 13 个 Vontean 私有工作流技能
+    ├── vt-series/            # 12 个 Vontean 私有工作流技能
     ├── design/               # 10 个设计、动效、视觉与可视化技能
     ├── thinking/             # 10 个思考、拷问、方案与沟通技能
     ├── writing/              # 2 个写作与 Agent 文档技能

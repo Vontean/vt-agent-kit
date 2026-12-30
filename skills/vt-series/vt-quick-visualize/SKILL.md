@@ -1,5 +1,5 @@
 ---
-name: quick-visualize
+name: vt-quick-visualize
 description: Render preset multi-selects, rankings, parameter forms, plan comparisons, and line, grouped bar, donut or radar charts, and Mermaid diagrams in conversation. Use when a preset covers the full data and interaction model.
 ---
 

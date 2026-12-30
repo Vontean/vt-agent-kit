@@ -20,11 +20,12 @@ vt-skills/
 ├── SYNC.md                   # 给 Agent 使用的同步规程提示词（先预览差异再执行，防误伤）
 ├── UPSTREAM.md               # 上游来源、同步日期与本地自定义改写台账
 └── skills/
-    ├── vt-series/            # 12 个 Vontean 私有工作流技能
-    ├── design/               # 10 个设计、动效、视觉与可视化技能
-    ├── thinking/             # 10 个思考、拷问、方案与沟通技能
-    ├── writing/              # 2 个写作与 Agent 文档技能
-    ├── code/                 # 14 个工程与架构技能（含自定义改写版）
+    ├── vt-series/            # 13 个 Vontean 私有工作流技能（含 vt-quick-visualize）
+    ├── design/               # 8 个设计、动效与视觉技能
+    ├── ideation/             # 10 个构思、拷问、规划与 Agent 文档技能
+    ├── writing/              # 1 个写作与去 AI 味技能
+    ├── code/                 # 12 个工程与架构技能（含自定义改写版）
+    ├── tool/                 # 4 个实用工具类技能（wizard / teach / handoff / beautify-github-readme）
     └── _disabled/            # 暂禁用归档区（同步时自动跳过）
 ```
 

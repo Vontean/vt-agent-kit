@@ -1,0 +1,4 @@
+interface:
+  display_name: "VT Quick Visualize"
+  short_description: "Render preset interactions and simple charts"
+  default_prompt: "Use $vt-quick-visualize to render this request with a matching preset or fall back to general Visualize."

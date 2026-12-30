@@ -1,14 +1,14 @@
-# vt-skills 同步规程（Prompt-driven Sync）
+# vt-agent-kit 同步规程（Prompt-driven Sync）
 
 本文件是给 Agent 执行「总仓 ↔ `~/.codex/skills/`」同步的**标准提示词规程**。平时无需运行黑盒脚本，直接告诉 Agent：
-> 「请阅读 `~/Project/vt-skills/SYNC.md` 并执行同步（先预览差异再动手）。」
+> 「请阅读 `~/Project/vt-agent-kit/SYNC.md` 并执行同步（先预览差异再动手）。」
 
 ---
 
 ## 核心原则（绝对不可违反）
 
 1. **分治边界**：
-   - 本仓库（`~/Project/vt-skills/skills/`）仅管理 Vontean 的自建技能与精选个人技能；
+   - 本仓库（`~/Project/vt-agent-kit/skills/`）仅管理 Vontean 的自建技能与精选个人技能；
    - `~/.codex/skills/` 中属于本机三方软件的技能（如 `orca-cli`、`orca-computer-use`、`orchestration`、`twg-*`、`apple-mail`、`find-skills`、`.system` 等）以及任何**不是软链指向本仓库**的本地技能，**一律禁止修改或删除**。
 2. **先只读预览，再写入**：
    - 任何新增、更新或清理软链动作前，必须先列出完整差异清单（新增 / 重定位 / 清理 / 冲突）；
@@ -24,7 +24,7 @@
 ### Step 1：只读盘点（Zero Mutation）
 1. 扫描本仓库 `skills/<分类>/<技能名>/`（跳过 `.` 和 `_` 开头的目录），凡包含 `SKILL.md` 的目录均记为「期望启用技能」；如发现跨分类重名技能，立即停止并向 Vontean 报错。
 2. 扫描目标目录 `~/.codex/skills/`（跳过 `.` 开头目录）：
-   - **本仓软链**：软链目标（或断链原路径）位于 `~/Project/vt-skills/skills/` 内；
+   - **本仓软链**：软链目标（或断链原路径）位于 `~/Project/vt-agent-kit/skills/` 内；
    - **本机三方/独立技能**：其余所有实体目录与外部软链（如 `twg-*`、`orca-*`、`apple-mail`），只统计数量，绝不触碰。
 3. 对比生成 4 类差异清单：
    - **待新增**：总仓有、`~/.codex/skills/` 尚无 → 创建软链 `ln -s <总仓绝对路径> ~/.codex/skills/<技能名>`；

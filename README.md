@@ -1,59 +1,60 @@
 # vt-agent-kit
 
-Vontean 的个人 AI Agent 工程总仓（私有仓库，原 `vt-skills` 升级而来），统一管理 **Skills 分类库**、**全局 `AGENTS.md` 基线**与 **自研 Plugin 索引**。
+你好，我是 Vontean，一名设计师。这里收集了我整理的 Agent 技能和工作方式，你可以挑适合自己的部分使用。
 
-## 核心架构：总仓与本机三方技能分治
+## 先约定怎么合作
 
-本仓库与本机运行环境采用**分治 + 提示词引导同步**模式（不使用黑盒同步脚本，避免误伤）：
+[AGENTS.md](agents/codex/AGENTS.md) 是我给 Agent 的合作约定。你可以参考其中的沟通方式和工作习惯，再改成适合自己的版本。
 
-- **`~/Project/vt-agent-kit`（本仓库）**：维护你的自建技能（`vt-series`）、精选设计/构思/工具/工程技能、全量 Matt Pocock 与精选 `pstack` 技能、全局 `AGENTS.md` 基线以及自研插件索引。
-- **`~/.codex/skills/`（本机运行时技能入口）**：
-  - 按 `SYNC.md` 规程接收本仓库启用技能的平铺软链；
-  - **独立保留本机三方软件自带技能**（`orca-*`、`twg-*`、`apple-mail`、`find-skills`、`.system` 等）——同步流程绝不改动或删除它们；
-  - 本机其他 Agent Harness（Antigravity、OpenCode / OpenCode 2、CodeBuddy、DeepSeek Harness、`~/.agents/skills`）均已整目录软链至 `~/.codex/skills/`，一次同步全员生效。
+## 按设计任务找技能
 
-## 目录结构
+### VT 系列
 
-```text
-vt-agent-kit/
-├── README.md                        # 总览与日常用法
-├── SYNC.md                          # 给 Agent 使用的同步规程提示词（先预览差异再执行）
-├── UPSTREAM.md                      # 技能上游来源、同步日期与本地自定义改写台账
-├── agents/
-│   ├── README.md                    # 多 Harness 全局指令适配对照表
-│   └── codex/
-│       └── AGENTS.md                # Codex 全局 AGENTS.md 基线（唯一事实源）
-├── plugins/
-│   └── INDEX.md                     # 自研插件索引（MineCodex / MineDesign / OrcaMDN 等跳转导航）
-├── docs/
-│   └── pstack-principles-digest.md  # 原 pstack 24 条原则精要（供改写 AGENTS.md 参考）
-└── skills/
-    ├── vt-series/                   # 15 个 Vontean 私有工作流技能
-    ├── design/                      # 8 个设计、动效与视觉技能
-    ├── ideation/                    # 14 个构思、拷问、规划与 Agent 文档技能
-    ├── code/                        # 15 个工程、架构与排雷技能（含自定义改写版与 statechart）
-    ├── tool/                        # 8 个实用工具与技术文档技能
-    └── _disabled/                   # 暂禁用归档区（同步时自动跳过）
-```
+**整理与表达**
 
-## 日常使用指南
+- [vt-prd-organize](skills/vt-series/vt-prd-organize/SKILL.md)：整理零散需求，列出待确认的问题。
+- [vt-copywrite](skills/vt-series/vt-copywrite/SKILL.md)：审校界面文案和提示语。
+- [vt-article-writing](skills/vt-series/vt-article-writing/SKILL.md)：撰写、改写和审校文章。
+- [vt-doc-visualize](skills/vt-series/vt-doc-visualize/SKILL.md)：把工作文档排版成可分享的网页。
+- [vt-notion-layout](skills/vt-series/vt-notion-layout/SKILL.md)：将已有内容排版为 Notion 页面。
+- [vt-quick-visualize](skills/vt-series/vt-quick-visualize/SKILL.md)：在对话中呈现选择、图表和流程图。
 
-### 1. 修改已有技能或 `AGENTS.md`
-- **改技能**：直接编辑 `skills/<分类>/<技能名>/SKILL.md`，保存即通过软链在全 Harness 生效；
-- **改全局规则**：先更新 `agents/codex/AGENTS.md` 基线，再按 `agents/README.md` 同步到本机对应 Harness；
-- 完成后提交推送留档：
-```bash
-git add -A && git commit -m "update: <简述改动>" && git push
-```
+**设计与交付**
 
-### 2. 新增技能、调整分类或停用技能
-- **新增 / 调分类**：把技能目录放进对应 `skills/<分类>/`；
-- **停用（留档不删）**：把技能目录移进 `skills/_disabled/`；
-- 对任意 Agent 说：**「按 `~/Project/vt-agent-kit/SYNC.md` 同步技能」**，它会先预览差异、确认后再更新软链。
+- [vt-design-md](skills/vt-series/vt-design-md/SKILL.md)：记录设计体系和设计 token。
+- [vt-token-naming](skills/vt-series/vt-token-naming/SKILL.md)：命名和评审设计 token。
+- [vt-component-builder](skills/vt-series/vt-component-builder/SKILL.md)：搭建或迁移 Figma 组件库。
+- [vt-figma-ux-composing](skills/vt-series/vt-figma-ux-composing/SKILL.md)：在 Figma 中编排交互稿和标注。
+- [vt-figma-comment-writeback](skills/vt-series/vt-figma-comment-writeback/SKILL.md)：处理 Figma 中的文案评审与回写。
+- [vt-design-walkthrough](skills/vt-series/vt-design-walkthrough/SKILL.md)：对照 Figma 走查移动端开发版本。
 
-### 3. 在新电脑（如家里 Mac）还原
-```bash
-git clone https://github.com/Vontean/vt-agent-kit.git ~/Project/vt-agent-kit
-```
-然后让新电脑上的 Agent 阅读 `~/Project/vt-agent-kit/SYNC.md` 完成同步即可。
-*(若使用 `vt-doc-visualize`，首次在新电脑运行前在其 `engine/` 目录执行一次 `npm install`。)*
+**日常协作**
+
+- [vt-backlog-sync](skills/vt-series/vt-backlog-sync/SKILL.md)：将指定版本的 Jira 事项同步到 Notion。
+- [vt-weekly-report](skills/vt-series/vt-weekly-report/SKILL.md)：根据 Notion 中的工作记录整理周报。
+- [vt-work-sync](skills/vt-series/vt-work-sync/SKILL.md)：记录决策，并在中断后找回工作进度。
+
+### 其他分类
+
+- [设计](skills/design/)：视觉、交互、动效和设计评审。
+- [构思](skills/ideation/)：梳理问题、探索方案和规划工作。
+- [工程](skills/code/)：代码设计、问题诊断和质量检查。
+- [工具](skills/tool/)：文档、协作与日常实用工具。
+
+[停用区](skills/_disabled/)保存暂时停用的技能。
+
+## 看看插件
+
+[插件索引](plugins/INDEX.md) 收录了配套工具，可以按使用的环境查看。
+
+## 让 Agent 帮你更新
+
+选好想使用的部分后，把下面的话发给你的 Agent，并填入要更新的内容：
+
+> 请查看 https://github.com/Vontean/vt-agent-kit，和我已有的内容对照，只把我选中的部分更新到我的工作环境：［填写技能或文件］。保留我的个人改动和配置；遇到冲突先问我，完成后简要说明更新了什么。请勿将我的私人信息或本地配置提交、推送到公开仓库。
+
+仓库里的 `SYNC.md` 是我自己的同步约定；让 Agent 结合你的环境和上述要求处理，不要直接套用其中的个人设置。
+
+## 来源
+
+部分技能参考或改写自其他项目，来源和改写记录见 [UPSTREAM.md](UPSTREAM.md)。各技能目录中的署名与许可仍然适用。

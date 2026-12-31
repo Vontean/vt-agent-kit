@@ -1,5 +1,7 @@
 # vt-agent-kit 同步规程（Prompt-driven Sync）
 
+共享合作约定位于 `agents/AGENTS.md`；本规程仅同步技能，不覆盖各工具的个人规则。
+
 本文件是给 Agent 执行「总仓 ↔ `~/.codex/skills/`」同步的**标准提示词规程**。平时无需运行黑盒脚本，直接告诉 Agent：
 > 「请阅读 `~/Project/vt-agent-kit/SYNC.md` 并执行同步（先预览差异再动手）。」
 

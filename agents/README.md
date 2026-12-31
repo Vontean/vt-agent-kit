@@ -1,19 +1,5 @@
-# 全局指令基线（AGENTS.md）
+# 共享合作约定
 
-本目录用于版本化管理 Vontean 在各 Agent Harness 中使用的全局指令文档。
+[AGENTS.md](AGENTS.md) 是各 Agent 共用的合作约定。可以参考其中的沟通方式和工作习惯，按自己的需要调整。
 
-## 维护原则
-
-1. **单一基线**：以 [`codex/AGENTS.md`](codex/AGENTS.md) 作为唯一事实源基线，所有通用沟通风格、协作纪律、工程决策、验证标准与 UX/UI 偏好均在此统一迭代。
-2. **按 Harness 适配接口**：其余 Harness（Antigravity、OpenCode、CodeBuddy、DeepSeek Harness、Claude Code）基于 Codex 基线，仅替换各自专属的交互/提问工具名、可视化渲染接口与全局文件名，避免多处内容漂移。
-
-## 本机目标路径对照
-
-| Harness | 本机全局指令路径 | 交互提问接口 | 可视化 / 图表接口 |
-| :--- | :--- | :--- | :--- |
-| **Codex**（基线） | `~/.codex/AGENTS.md` | `request_user_input` / `$vt-quick-visualize` | `$vt-quick-visualize` + `@Visualize` + Orca `render_diagram` |
-| **Antigravity** | `~/.gemini/config/AGENTS.md` | `ask_question` | Orca `render_diagram` + `generative_ui` |
-| **OpenCode / OpenCode 2** | `~/.config/opencode/AGENTS.md` | `question` | Orca `render_diagram` + Mermaid |
-| **CodeBuddy** | `~/.codebuddy/CODEBUDDY.md` | `AskUserQuestion` | Orca `render_diagram` + Mermaid |
-| **DeepSeek Harness (`dsh`)** | `~/.dsh/AGENTS.md` | 按对应工具适配 | Orca `render_diagram` + Mermaid |
-| **Claude Code** | `~/.claude/CLAUDE.md` | `AskUserQuestion` | Orca `render_diagram` + Mermaid |
+本机工具可能有各自的接入方式；更新前请保留已有个人设置。旧版本可从仓库历史中查看。

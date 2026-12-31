@@ -8,7 +8,7 @@
 
 ## 先约定怎么合作
 
-[AGENTS.md](agents/codex/AGENTS.md) 是我给 Agent 的合作约定。你可以参考其中的沟通方式和工作习惯，再改成适合自己的版本。
+[AGENTS.md](agents/AGENTS.md) 是我给 Agent 的合作约定。你可以参考其中的沟通方式和工作习惯，再改成适合自己的版本。
 
 ## 按设计任务找技能
 

@@ -9,7 +9,7 @@ Sync Jira issues assigned to the current user into the Notion tracker configured
 
 ## Entry gate
 
-On every invocation, first check whether installation is complete by reading [data/store.json](data/store.json):
+On every invocation, first check whether installation is complete by reading `data/store.json`. If absent, copy `data/store.example.json` to `data/store.json` and run Installation. The local file is ignored by Git and must not be committed:
 
 - **Installation required** when `jira_username`, `notion_page_url`, `template_names`, `db_names` are missing/null, or when `databases.projects` or `databases.backlog` lack a `url`, `data_source`, or `template_id`.
 - **Installation complete** when all three database records (projects, backlog, and the third database) have `url`, `data_source`, and `template_id`, plus `jira_username` / `notion_page_url` set. Proceed directly to sync Steps.
@@ -22,14 +22,14 @@ Once installation completes, keep the flow: Entry gate → installation steps (w
 Run this once before first sync. Ask the user for:
 
 1. **Jira username** — the Jira account email/username used for `assignee = currentUser().
-2. **Notion tracker URL** — the page containing the three databases identified on that page (`db_names.projects`, `db_names.backlog`, `db_names.weekly_report`).
+2. **Notion tracker URL** — the page containing the three databases. Ask for their names (`db_names.projects`, `db_names.backlog`, `db_names.weekly_report`) and the project and backlog template names (`template_names.projects`, `template_names.backlog`).
 
 Then:
 
 1. Verify **Notion plugin/MCP** availability by calling Notion `fetch self`. If unavailable, tell the user to install/enable it and stop.
 2. Verify **Atlassian Jira MCP** availability by calling Jira search with `assignee = currentUser() AND project = <known>`. If unavailable, tell the user to install/enable it and stop.
 3. Fetch the tracker page at `store.json > notion_page_url`; find the three databases (`db_names.projects`, `db_names.backlog`, `db_names.weekly_report`). For each, fetch the database to discover its `data source ID` and `template IDs` (`store.json > template_names.projects` and `store.json > template_names.backlog`).
-4. Write all discovered values into [data/store.json](data/store.json), overwriting with the real installation values.
+4. Write the supplied names and all discovered values into `data/store.json`, overwriting with the real installation values. Keep this file local.
 5. Friendly note: for the sync to be useful, ask the product owner to keep assigning requirements to you in Jira.
 
 Completion criterion: store.json contains `jira_username`, `notion_page_url`, all 3 database URLs/data source IDs, and both template IDs. Stop and report if any MCP is missing.

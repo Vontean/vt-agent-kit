@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "jira_username": null,
+  "notion_page_url": null,
+  "databases": {
+    "projects": {
+      "url": null,
+      "data_source": null,
+      "template_id": null
+    },
+    "backlog": {
+      "url": null,
+      "data_source": null,
+      "template_id": null
+    },
+    "weekly_report": {
+      "url": null,
+      "data_source": null
+    }
+  },
+  "template_names": {
+    "projects": null,
+    "backlog": null
+  },
+  "db_names": {
+    "projects": null,
+    "backlog": null,
+    "weekly_report": null
+  },
+  "jira_prefix_mapping": {},
+  "defaults": {}
+}

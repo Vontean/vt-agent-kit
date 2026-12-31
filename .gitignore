@@ -15,3 +15,6 @@ skills/vt-series/vt-doc-visualize/profile.json
 skills/vt-series/vt-doc-visualize/docs/
 skills/vt-series/vt-prd-organize/docs/*
 !skills/vt-series/vt-prd-organize/docs/.gitkeep
+
+# Local backlog tracker configuration
+skills/vt-series/vt-backlog-sync/data/store.json

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc">
+<title id="title">vt-agent-kit</title><desc id="desc">设计师的 Agent 工作手册</desc>
+<rect width="1200" height="480" rx="18" fill="#f3efe4"/>
+<path d="M64 74h80" stroke="#c96952" stroke-width="5"/>
+<text x="64" y="146" fill="#253a36" font-family="Georgia,serif" font-size="76" font-weight="700" letter-spacing="-2">vt-agent-kit</text>
+<text x="68" y="210" fill="#253a36" font-family="PingFang SC, sans-serif" font-size="32" font-weight="600">设计师的 Agent 工作手册</text>
+<text x="68" y="267" fill="#53645c" font-family="PingFang SC, sans-serif" font-size="24">整理设计、文字与想法</text>
+<path d="M68 348h404" stroke="#c7cabe" stroke-width="2"/>
+<text x="68" y="391" fill="#53645c" font-family="sans-serif" font-size="21" letter-spacing="1">AGENTS.md  /  SKILLS  /  PLUGINS</text>
+<g id="subject"><image x="545" y="5" width="640" height="465" preserveAspectRatio="xMidYMid meet" xlink:href="hero-subject.png"/></g>
+</svg>

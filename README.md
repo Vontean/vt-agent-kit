@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/readme/hero.webp" width="100%" alt="vt-agent-kit：设计师的 Agent 工作手册，涵盖合作约定、技能与插件">
+</p>
+
 # vt-agent-kit
 
 你好，我是 Vontean，一名设计师。这里收集了我整理的 Agent 技能和工作方式，你可以挑适合自己的部分使用。
